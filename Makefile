@@ -1,6 +1,3 @@
-VENV = .venv2
-BIN = $(VENV)/bin
-PYTHON = $(BIN)/python3
 MYPY_FLAGS = --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 .DEFAULT_GOAL := help
@@ -22,7 +19,7 @@ clean: ## キャッシュを削除する
 	rm -rf __pycache__ .mypy_cache .pytest_cache
 
 fclean: clean ## キャッシュと仮想環境を削除する
-	rm -rf $(VENV)
+	rm -rf .venv
 
 lint: ## flake8,mypyを使用する
 	uv run flake8 *.py
