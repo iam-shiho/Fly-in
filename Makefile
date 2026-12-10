@@ -7,7 +7,7 @@ help: ## 使用できるコマンドを表示する
 
 install: ## 仮想環境の構築/必要なファイルのダウンロード
 	uv venv --python 3.10
-	uv pip install flake8 mypy
+	uv sync
 
 run: ## プログラムを実行する
 	uv run python <実行ファイル>
