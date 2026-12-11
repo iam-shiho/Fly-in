@@ -25,8 +25,7 @@ class Connection(BaseModel):
     max_link_capacity: int = Field(default=1, ge=1)
 
 
-@dataclass
-class Config:
+class Config(BaseModel):
     nb_drones: int = Field(ge=1)
     start: Hub
     end: Hub
