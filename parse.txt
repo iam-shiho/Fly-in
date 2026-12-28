@@ -63,3 +63,36 @@ pydanticでデータクラスを作成して、データをまとめる。
                 "Unreadable characters found in the config file "
                 "(it is not valid UTF-8 text)."
             ) from None
+
+
+
+やることリスト
+
+・エラーの出力段階
+    ・最初
+        ・
+    ・アルゴリズム
+        ・
+    ・ビジュアライズ
+        ・ポートの色や
+
+気をつけたいこと
+・ファイルやクラスの分け方を明確に
+    ・動作のジャンルや動きに合わせて切り分ける
+
+
+⭐ライブコーディング
+・hubとコネクションのドローンの現在の滞在数を表示
+
+
+meta["zone"]:Hubのフィールド名はzone_typeです。pydanticは標準設定だと知らないキーを黙って無視するので、エラーが出ないまま全部NORMALになります。
+line.split():[color=red max_drones=2]が[color=redとmax_drones=2]に分かれます。maxsplitに何を渡せば、要素が最大4つになるか考えてみてください。
+split("[]"):括弧が外れません。「両端の[]を外す」と「空白で分ける」の2段階にします。
+data[3]:metadataがない行でIndexErrorになります。len(data)で確認して、あるときだけ分解してください。
+
+他の部分は前回のまま
+
+init_connection:.split().split("[]")、位置引数のConnection(...)、metadataがない行、Noneが返る問題
+read_config:ValueError(..., sep="\n")、空行、必須項目がない場合、connection;の打ち間違い
+err["msg"]の引用符(2か所)
+最後のdata = init_data()をif __name__ == "__main__":の中へ
